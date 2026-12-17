@@ -50,3 +50,22 @@ test('Файлы, якоря и селекторы',()=>{
  for(const [,id] of js.matchAll(/\$\('([^']+)'\)/g))assert.ok((html+js).includes('id="'+id+'"'),id);
  for(const file of ['style.css','assets/fonts.css'])for(const [,u] of fs.readFileSync(file,'utf8').matchAll(/url\(["']?([^"')]+)/g))assert.ok(fs.existsSync(require('node:path').join(require('node:path').dirname(file),u)),u);
 });
+test('Подбор проходит на месте, включая возврат и ввод числа участников',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const js=fs.readFileSync('app.js','utf8');
+ const focus=opts=>assert.equal(opts.preventScroll,true);
+ const fields={pick:{classList:{toggle(){}}},quiz:{querySelector:()=>({focus})},counter:{},back:{},reset:{},company:{},size:{focus,valueAsNumber:5}};
+ const ctx={document:{querySelectorAll:()=>[]},$:key=>fields[key],glue(){},initial,match,routes};
+ vm.runInNewContext(fs.readFileSync('data.js','utf8')+'\n'+js.slice(js.indexOf('let state='),js.indexOf('function glue'))+js.slice(js.indexOf('function info'),js.indexOf('function choose'))+'\nrender(false)',ctx);
+ const click=index=>fields.quiz.onclick({target:{closest:()=>({dataset:{index},parentElement:{}})}});
+ assert.equal(fields.counter.textContent,'Шаг 1 из 4');
+ click(2);
+ assert.equal(fields.company.hidden,false);
+ fields.company.onsubmit({preventDefault(){}});
+ assert.equal(fields.counter.textContent,'Шаг 2 из 4');
+ fields.back.onclick();
+ [1,1,1,0].forEach(click);
+ assert.equal(fields.counter.textContent,'Итоги');
+ assert.match(fields.quiz.innerHTML,/Посёлок Сосны/);
+ assert.doesNotMatch(fields.quiz.innerHTML,/Октябрьский район/);
+});
