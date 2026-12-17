@@ -38,7 +38,7 @@ $('quiz').onclick=e=>{
  answer(step?i:i+1);
 };
 $('back').onclick=()=>{step=Math.max(0,step-1);render()};
-$('reset').onclick=()=>{state=initial();step=0;$('preferences').reset();pickedTopics.clear();$('topics').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));refreshQuestions();$('date').disabled=true;choose(0);render()};
+$('reset').onclick=()=>{state=initial();step=0;$('preferences').reset();$('date').disabled=true;choose(0);render()};
 function choose(i){
  [...$('list').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
  $('detail').innerHTML=info(routes[i]);glue($('detail'));
@@ -60,7 +60,7 @@ function update(){
  const date=$('unknown').checked?'':$('date').value;
  const invalid=!gifting&&!$('unknown').checked&&!validDate(date);
  $('status').textContent=invalid?'Выберите сегодняшнюю или будущую дату по Красноярску.':'';
- $('message').value=gifting?giftText({consent:$('consent').checked,name:$('recipient').value,wish:$('wish').value}):rideText(state,{date:invalid?'':date,period:$('period').value,comment:[$('comment').value,$('includeTopics').checked?selectedQuestions([...pickedTopics]):''].filter(Boolean).join(' ')});
+ $('message').value=gifting?giftText({consent:$('consent').checked,name:$('recipient').value,wish:$('wish').value}):rideText(state,{date:invalid?'':date,period:$('period').value,comment:$('comment').value});
 }
 function openDialog(gift){
  gifting=gift;$('preferences').hidden=gift;$('heading').textContent=gift?'Запрос о сертификате':routes[state.route]?.name||'Подбор прогулки';
@@ -93,97 +93,3 @@ $('menu').onclick=()=>toggleMenu(!$('links').classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('links').classList.contains('open')){toggleMenu(false);$('menu').focus()}});
 $('top').onpointermove=e=>{if(matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)').matches)$('scene').style.setProperty('--dx',(e.clientX/innerWidth-.5)*12+'px')};
 render(false);choose(0);preview();glue(document.body);
-
-const selectors=[$('leftRoute'),$('rightRoute')];
-function compareRoutes(){
- const selected=selectors.map(s=>routes[s.selectedIndex]);
- const rows=[
-  ['Время',r=>r.duration||r.hours.join(' / ')+' ч. Уточните время на подготовку.'],
-  ['Проезд',r=>r.road||'Спросите, как добраться.'],
-  ['Участники',r=>r.pair?'Описан вариант для двоих':'Число мест уточняется'],
-  ['На маршруте',r=>r.description]
- ];
- $('comparison').innerHTML=rows.map(([title,read])=>'<div class="compareRow"><b>'+title+'</b><div class="duo">'+selected.map(r=>'<div>'+read(r)+'</div>').join('')+'</div></div>').join('')+
- '<div class="duo">'+selected.map(r=>'<button class="option" data-destination="'+routes.indexOf(r)+'" aria-label="На схеме — '+r.name+'">На схеме ↗</button>').join('')+'</div>';
- glue($('comparison'));
-}
-selectors.forEach((s,i)=>{
- routes.forEach(r=>s.add(new Option(r.name)));
- s.selectedIndex=i*2;
- s.onchange=()=>{
-  const other=selectors[1-i];
-  if(other.selectedIndex===s.selectedIndex)other.selectedIndex=Number(s.dataset.previous);
-  selectors.forEach(x=>x.dataset.previous=x.selectedIndex);
-  compareRoutes();
- };
- s.dataset.previous=s.selectedIndex;
-});
-compareRoutes();
-document.addEventListener('click',e=>{
- const target=e.target.closest('[data-destination]');
- if(!target)return;
- e.preventDefault();
- const i=Number(target.dataset.destination);
- choose(i);
- $('list').children[i].focus({preventScroll:true});
- $('routes').scrollIntoView();
-});
-const minutes=['roadMinutes','duration','extra'];
-function recalculate(){
- const plan=dayPlan($('meet').value,...minutes.map(id=>$(id).valueAsNumber));
- $('schedule').innerHTML=plan?['Выезд из дома','Конец программы','Возвращение'].map((title,i)=>'<div>'+title+'<strong>'+plan[i]+'</strong></div>').join(''):'Укажите время встречи и целое число минут в каждом поле.';
-}
-$('planNote').textContent=routes[0].duration+' Кнопка меняет только длительность программы.';
-$('sosny').onclick=()=>{$('duration').value=routes[0].hours[0]*60;recalculate();$('schedule').scrollIntoView({block:'nearest'})};
-['meet',...minutes].forEach(id=>$(id).oninput=recalculate);
-recalculate();
-
-$('styles').onclick=e=>{
- const b=e.target.closest('[data-photo]');if(!b)return;
- const key=b.dataset.photo,picture=$('card').querySelector('picture');
- picture.querySelector('source').srcset='assets/images/'+key+'.webp';
- const img=picture.querySelector('img');
- img.src='assets/images/'+key+'.jpg';
- img.alt={quiet:'Всадник в осеннем лесу',green:'Зелёная тропа',trail:'Верхом вдоль реки'}[key];
- img.style.objectPosition=key==='quiet'?'center 46%':'center';
- $('styles').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-};
-const packKey='yenisei-rides.pack.v1';
-let saved=[];
-try{const a=JSON.parse(localStorage.getItem(packKey));if(Array.isArray(a))saved=a}catch{}
-$('packItems').innerHTML=packing.map((text,i)=>'<label class="check"><input type="checkbox" '+(saved.includes(i)?'checked':'')+'><span>'+text+'</span></label>').join('');
-const boxes=[...$('packItems').querySelectorAll('input')];
-function countPacked(){
- const ids=boxes.flatMap((b,i)=>b.checked?[i]:[]);
- $('progress').max=boxes.length;$('progress').value=ids.length;
- $('total').textContent=ids.length+' / '+boxes.length;
- try{localStorage.setItem(packKey,JSON.stringify(ids))}catch{}
-}
-$('packItems').onchange=countPacked;
-$('clearPack').onclick=()=>{boxes.forEach(b=>b.checked=false);countPacked()};
-countPacked();
-
-const pickedTopics=new Set();
-function refreshQuestions(){
- const text=selectedQuestions([...pickedTopics]);
- $('questionPreview').textContent=text||'Можно выбрать несколько тем.';
- $('included').hidden=!text;
- if(!text)$('includeTopics').checked=false;
- $('addQuestions').disabled=!text;
-}
-topics.forEach(([title],i)=>{
- const b=document.createElement('button');b.textContent=title;b.className='option';b.setAttribute('aria-pressed','false');
- b.onclick=()=>{
-  if(pickedTopics.has(i))pickedTopics.delete(i);else pickedTopics.add(i);
-  b.setAttribute('aria-pressed',pickedTopics.has(i));refreshQuestions();
- };
- $('topics').append(b);
-});
-$('addQuestions').onclick=()=>{
- $('includeTopics').checked=true;
- openDialog(false);
-};
-refreshQuestions();
-function showUp(){$('up').hidden=scrollY<$('top').offsetHeight}
-window.addEventListener('scroll',showUp,{passive:true});showUp();
-glue($('packItems'));glue($('planNote'));

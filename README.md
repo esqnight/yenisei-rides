@@ -34,16 +34,3 @@ Prata, Manrope, JetBrains Mono загружены из [Google Fonts](https://fo
 ## Показ за 30 секунд
 
 За первые 15 секунд нажмите «Подобрать прогулку», «Двое», «До двух часов», «Общественным транспортом», «Впервые». Откройте запрос по Соснам, покажите время в седле и вопрос о цене. Закройте окно. За следующие 15 секунд перейдите в раздел «В подарок», введите имя и откройте запрос условий. Покажите отсутствие даты и сохранённый результат подбора.
-
-## Дополнительные разделы
-
-В фотопутеводителе можно перейти к Соснам, Дивногорску и памятке для первой поездки. Сравнение показывает два разных направления одновременно. Калькулятор учитывает одинаковое время на дорогу в обе стороны, прибавляет запас перед встречей и показывает переход через полночь. Значения для примера не являются временем рейса или записью.
-
-Памятка перед выездом сохраняет только номера отмеченных пунктов в localStorage под ключом yenisei-rides.pack.v1. Отметки можно снять отдельной кнопкой. Темы для инструктора передаются в редактируемый текст по выбору пользователя. Открытка поддерживает три фотографии. Оформление открытки остаётся на странице.
-
-Дополнительные фотографии по [Unsplash License](https://unsplash.com/license)
-
-- [Kajetan Sumila](https://unsplash.com/photos/person-in-brown-jacket-walking-on-forest-during-daytime-dWFhf0IHe_k) — original5.jpg, quiet.
-- [Colin Lloyd](https://unsplash.com/photos/a-couple-of-people-riding-horses-across-a-river-gDU1vWoIDGQ) — original28.jpg, sun.
-- [Timo Trilk](https://unsplash.com/photos/a-horse-standing-on-its-hind-legs-in-a-field-dLSLUgbz9W0) — original20.jpg, field.
-- [Beth Macdonald](https://unsplash.com/photos/man-in-red-jacket-riding-black-horse-on-road-during-daytime-7Y8gfWM-1dw) — original11.jpg, green.
