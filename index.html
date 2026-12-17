@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конные прогулки у Енисея — Жизнь в другом ракурсе</title>
+<meta name="description" content="Подберите прогулку в окрестностях Красноярска по времени и способу проезда или подготовьте запрос на подарочный сертификат.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="giftIcon" viewBox="0 0 24 24"><path d="M2 9h20v4H2zM4 13v8h16v-8M12 9v12M12 9C-2 9 8-5 12 9c14 0 4-14 0 0Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+</defs></svg>
+<header id="top">
+<picture id="scene">
+<source media="(max-width:760px)" type="image/webp" srcset="assets/images/portrait.webp">
+<source media="(max-width:760px)" srcset="assets/images/portrait.jpg">
+<source type="image/webp" srcset="assets/images/hero.webp">
+<img fetchpriority="high" src="assets/images/hero.jpg" alt="Всадница на светлой лошади в лучах заходящего солнца">
+</picture>
+<nav class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 64 58" aria-hidden="true"><circle cx="32" cy="27" r="24" stroke-dasharray="107 46" transform="rotate(142 32 27)"/><circle cx="38" cy="17" r="4"/><path d="M2 37 23 14l16 18m-9-10 4 4 10-5 18 17M15 24l8-2 4 3 3-3M5 41q15-9 31-4t23 3M12 45q12-6 24-2t17 1M21 49q6-2 16 1l7 1"/></svg><span>Жизнь в другом<br>ракурсе</span></a>
+<div class="links" id="links"><a href="#routes">Маршруты</a><a href="#gift">В подарок</a><a href="#faq">Вопросы</a></div>
+<a class="outline" data-chat>Написать в ВК <span>↗</span></a>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Меню">☰</button>
+</nav>
+<div class="wrap intro">
+<div class="eyebrow"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Красноярск и окрестности</div>
+<h1>Конные прогулки<br>у Енисея</h1>
+<p>Выберите, сколько времени хотите провести в седле и как доберётесь до старта. Покажем, какие маршруты стоит обсудить с инструктором.</p>
+<div class="actions"><a class="primary" href="#pick">Подобрать прогулку <svg><use href="#arrow"/></svg></a><a class="outline" href="#gift"><svg><use href="#giftIcon"/></svg>Подарить прогулку</a></div>
+</div>
+<svg class="compass" aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" stroke-dasharray="1 3.19"/><circle cx="50" cy="50" r="27"/><path d="M10 50h80M50 12v76"/><g transform="rotate(28 50 50)"><path fill="currentColor" d="M50 9 56 50H44Z"/><path d="M44 50 50 91 56 50Z"/></g></svg>
+</header>
+<main>
+<section id="pick"><div class="wrap">
+<div id="quiz" aria-live="polite"></div>
+<div class="bar"><button id="back">← Назад</button><button id="reset">Сбросить</button><a href="#routes">Все маршруты ↓</a></div>
+<noscript>Для подбора прогулки включите JavaScript. <a href="https://vk.ru/konnye_progulki_krsk">Сообщество ВК</a></noscript>
+</div></section>
+<section class="wrap section" id="routes">
+<div class="tag">Окрестности Красноярска</div><h2>Маршруты</h2>
+<div class="grid"><div><div id="list"></div><article id="detail" aria-live="polite"></article></div>
+<figure><div id="map"><svg viewBox="0 0 400 320" aria-hidden="true"><path stroke="#91bab3" stroke-width="24" d="M-20 247Q80 199 130 224T240 175T430 103"/><g id="lines"></g></svg></div><figcaption>Схема направлений, точку встречи сообщит организатор</figcaption></figure></div>
+</section>
+<section id="gift"><div class="wrap grid section">
+<div><div class="tag">В подарок</div><h2>Подарочный сертификат</h2>
+<p id="terms"></p>
+<label>Имя получателя<input maxlength="42" id="recipient" placeholder="Например, Анна"></label>
+<label>Поздравление<textarea id="wish" maxlength="150" rows="2" placeholder="Напишите пару тёплых слов"></textarea></label>
+<label class="check"><input type="checkbox" id="consent">Добавить имя и поздравление в запрос</label>
+<button class="primary" id="askGift">Уточнить условия сертификата</button></div>
+<div id="card" class="tilt"><picture><source srcset="assets/images/trail.webp" type="image/webp"><img loading="lazy" src="assets/images/trail.jpg" alt="Двое верхом на лесной тропе вдоль реки"></picture><small>Подарочный сертификат</small><h3 id="namePreview"></h3><div id="wishPreview"></div></div>
+</div></section>
+<section class="wrap grid section steps"><picture><source srcset="assets/images/pair.webp" type="image/webp"><img loading="lazy" src="assets/images/pair.jpg" alt="Две гнедые лошади крупным планом"></picture>
+<div><h2>Как проходит прогулка</h2><ol>
+<li>Обсудите с инструктором опыт участников, маршрут, стоимость, время и место встречи.</li>
+<li>На старте познакомьтесь с лошадью и пройдите инструктаж. Спросите, как держать поводья и остановиться.</li>
+<li>Когда инструктор подтвердит готовность к выезду, отправляйтесь на прогулку по согласованному маршруту.</li></ol></div></section>
+<section class="wrap grid section" id="faq"><h2>Вопросы</h2><div id="answers"></div></section>
+</main>
+<footer><div class="wrap"><strong>Жизнь в другом ракурсе</strong><a href="#pick">Подбор</a><a href="#routes">Маршруты</a><a href="#gift">В подарок</a><a href="#faq">Вопросы</a><a data-group>Сообщество ВК ↗</a><small>Фотографии Unsplash иллюстрируют атмосферу прогулок. На них не показаны конкретные маршруты, лошади или сотрудники клуба.</small></div></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><h3 id="heading"></h3>
+<form id="preferences">
+<label class="check"><input type="checkbox" id="unknown" checked>Дата пока не определена</label>
+<label>Дата по Красноярску<input id="date" type="date" required disabled></label>
+<label>Желаемое время<select id="period"><option value="">Любое</option><option>Утром</option><option>Днём</option><option>Вечером</option></select></label>
+<label>Комментарий<textarea rows="2" id="comment" maxlength="500"></textarea></label></form>
+<label>Сообщение в ВК<textarea id="message" rows="6"></textarea></label>
+<p id="status" role="status"></p><div class="actions"><button class="primary" id="copy">Скопировать сообщение</button><a data-chat>Открыть ВК ↗</a></div>
+<p>Вставьте текст в диалог и отправьте сами. Если диалог недоступен, откройте <a data-group>страницу сообщества</a>.</p></dialog>
+</body></html>
