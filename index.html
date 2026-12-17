@@ -41,34 +41,89 @@
 <div class="bar"><button id="back">← Назад</button><button id="reset">Сбросить</button><a href="#routes">Все маршруты ↓</a></div>
 <noscript>Для подбора прогулки включите JavaScript. <a href="https://vk.ru/konnye_progulki_krsk">Сообщество ВК</a></noscript>
 </div></section>
+<section id="ideas" class="wrap section">
+<div class="tag">Идеи для выходного</div>
+<h2>Как хочется провести день?</h2>
+<div class="photos">
+<a href="#routes" data-destination="0"><picture><source srcset="assets/images/quiet.webp" type="image/webp"><img loading="lazy" src="assets/images/quiet.jpg" alt="Всадник в туманном лесу"></picture>
+<span><small>01 / Вдвоём</small>В тишине леса</span><svg><use href="#arrow"/></svg></a>
+<a href="#routes" data-destination="2"><picture><source srcset="assets/images/sun.webp" type="image/webp"><img loading="lazy" src="assets/images/sun.jpg" alt="Солнечные блики на воде у лесной тропы"></picture>
+<span><small>02 / Подольше</small>Ближе к воде</span><svg><use href="#arrow"/></svg></a>
+<a href="#first"><picture><source srcset="assets/images/field.webp" type="image/webp"><img loading="lazy" src="assets/images/field.jpg" alt="Вороной конь в поле"></picture>
+<span><small>03 / Впервые</small>Знакомство с лошадью</span><svg><use href="#arrow"/></svg></a>
+</div>
+<div class="shortcuts"><a href="#compare">Сравнить маршруты ↓</a><a href="#plan">Рассчитать время ↓</a><a href="#pack">Что взять с собой ↓</a></div>
+</section>
 <section class="wrap section" id="routes">
 <div class="tag">Окрестности Красноярска</div><h2>Маршруты</h2>
 <div class="grid"><div><div id="list"></div><article id="detail" aria-live="polite"></article></div>
 <figure><div id="map"><svg viewBox="0 0 400 320" aria-hidden="true"><path stroke="#91bab3" stroke-width="24" d="M-20 247Q80 199 130 224T240 175T430 103"/><g id="lines"></g></svg></div><figcaption>Схема направлений, точку встречи сообщит организатор</figcaption></figure></div>
 </section>
+<section id="compare"><div class="wrap section">
+<div class="tag">Два направления рядом</div><h2>Что выбрать?</h2>
+<div class="duo">
+<label>Первый маршрут<select id="leftRoute"></select></label>
+<label>Второй маршрут<select id="rightRoute"></select></label>
+</div>
+<div id="comparison" aria-live="polite"></div>
+</div></section>
+<section class="wrap section grid" id="plan">
+<div><div class="tag">План поездки</div><h2>Во сколько выехать?</h2>
+<p>Начните со времени встречи. Добавьте дорогу и запас на случай задержки. Для обратного пути заложим столько же, сколько на дорогу туда.</p>
+<button class="option" id="sosny">Взять за основу Сосны</button>
+<p class="hint" id="planNote"></p>
+</div>
+<div class="ticket">
+<div class="duo">
+<label>Встреча<input type="time" value="12:00" id="meet" required></label>
+<label>Дорога, мин<input type="number" id="roadMinutes" value="45" min="0" max="720" required></label>
+<label>Программа, мин<input id="duration" type="number" value="120" min="1" max="720" required></label>
+<label>Запас, мин<input id="extra" type="number" value="15" min="0" max="240" required></label>
+</div>
+<div id="schedule" aria-live="polite"></div>
+<small>Начальные значения для примера. Время встречи и длительность программы согласуйте с инструктором.</small>
+</div></section>
 <section id="gift"><div class="wrap grid section">
 <div><div class="tag">В подарок</div><h2>Подарочный сертификат</h2>
 <p id="terms"></p>
+<fieldset id="styles"><legend>Фотография на открытке</legend>
+<button class="option" data-photo="trail" aria-pressed="true">У реки</button>
+<button class="option" data-photo="quiet" aria-pressed="false">Осенний лес</button>
+<button class="option" data-photo="green" aria-pressed="false">Лето</button>
+</fieldset>
 <label>Имя получателя<input maxlength="42" id="recipient" placeholder="Например, Анна"></label>
 <label>Поздравление<textarea id="wish" maxlength="150" rows="2" placeholder="Напишите пару тёплых слов"></textarea></label>
 <label class="check"><input type="checkbox" id="consent">Добавить имя и поздравление в запрос</label>
 <button class="primary" id="askGift">Уточнить условия сертификата</button></div>
 <div id="card" class="tilt"><picture><source srcset="assets/images/trail.webp" type="image/webp"><img loading="lazy" src="assets/images/trail.jpg" alt="Двое верхом на лесной тропе вдоль реки"></picture><small>Подарочный сертификат</small><h3 id="namePreview"></h3><div id="wishPreview"></div></div>
 </div></section>
-<section class="wrap grid section steps"><picture><source srcset="assets/images/pair.webp" type="image/webp"><img loading="lazy" src="assets/images/pair.jpg" alt="Две гнедые лошади крупным планом"></picture>
+<section id="first" class="wrap grid section steps"><picture><source srcset="assets/images/pair.webp" type="image/webp"><img loading="lazy" src="assets/images/pair.jpg" alt="Две гнедые лошади крупным планом"></picture>
 <div><h2>Как проходит прогулка</h2><ol>
 <li>Обсудите с инструктором опыт участников, маршрут, стоимость, время и место встречи.</li>
 <li>На старте познакомьтесь с лошадью и пройдите инструктаж. Спросите, как держать поводья и остановиться.</li>
 <li>Когда инструктор подтвердит готовность к выезду, отправляйтесь на прогулку по согласованному маршруту.</li></ol></div></section>
+<section id="pack"><div class="wrap section grid">
+<div><div class="tag">Перед выездом</div><h2>Собираемся за город</h2>
+<p>Отметьте, что уже готово. Список можно открыть снова на этом устройстве, если в браузере разрешено локальное хранение.</p>
+<div class="meter"><progress id="progress" max="6" value="0" aria-label="Готовность к выезду"></progress><output id="total"></output></div>
+<button id="clearPack">Снять отметки ↺</button></div>
+<div id="packItems"></div></div></section>
+<section class="wrap section grid" id="ask">
+<div><div class="tag">Перед первой поездкой</div><h2>Что спросить у инструктора?</h2><p>Выберите важные для вас темы. Готовые вопросы можно отредактировать перед отправкой в ВК.</p></div>
+<div><div id="topics" class="choices"></div><p id="questionPreview" aria-live="polite"></p><button class="primary" id="addQuestions">Подготовить сообщение <svg><use href="#arrow"/></svg></button></div>
+</section>
 <section class="wrap grid section" id="faq"><h2>Вопросы</h2><div id="answers"></div></section>
+<section id="closing"><picture><source srcset="assets/images/green.webp" type="image/webp"><img src="assets/images/green.jpg" loading="lazy" alt="Лесная тропа среди летней зелени"></picture>
+<div class="wrap section"><div class="tag">Красноярск и окрестности</div><h2>До встречи<br>на тропе</h2><div class="actions"><a href="#pick" class="primary">К подбору прогулки ↑</a><a href="#gift" class="outline">Выбрать подарок</a></div></div></section>
+<a href="#top" id="up" aria-label="Наверх" hidden>↑</a>
 </main>
-<footer><div class="wrap"><strong>Жизнь в другом ракурсе</strong><a href="#pick">Подбор</a><a href="#routes">Маршруты</a><a href="#gift">В подарок</a><a href="#faq">Вопросы</a><a data-group>Сообщество ВК ↗</a><small>Фотографии Unsplash иллюстрируют атмосферу прогулок. На них не показаны конкретные маршруты, лошади или сотрудники клуба.</small></div></footer>
+<footer><div class="wrap"><strong>Жизнь в другом ракурсе</strong><a href="#pick">Подбор</a><a href="#plan">План поездки</a><a href="#pack">Список вещей</a><a href="#routes">Маршруты</a><a href="#gift">В подарок</a><a href="#faq">Вопросы</a><a data-group>Сообщество ВК ↗</a><small>Фотографии Unsplash иллюстрируют атмосферу прогулок. На них не показаны конкретные маршруты, лошади или сотрудники клуба.</small></div></footer>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><h3 id="heading"></h3>
 <form id="preferences">
 <label class="check"><input type="checkbox" id="unknown" checked>Дата пока не определена</label>
 <label>Дата по Красноярску<input id="date" type="date" required disabled></label>
 <label>Желаемое время<select id="period"><option value="">Любое</option><option>Утром</option><option>Днём</option><option>Вечером</option></select></label>
-<label>Комментарий<textarea rows="2" id="comment" maxlength="500"></textarea></label></form>
+<div id="included" hidden><label class="check"><input id="includeTopics" type="checkbox">Добавить выбранные вопросы инструктору</label></div><label>Комментарий<textarea rows="2" id="comment" maxlength="500"></textarea></label></form>
 <label>Сообщение в ВК<textarea id="message" rows="6"></textarea></label>
 <p id="status" role="status"></p><div class="actions"><button class="primary" id="copy">Скопировать сообщение</button><a data-chat>Открыть ВК ↗</a></div>
 <p>Вставьте текст в диалог и отправьте сами. Если диалог недоступен, откройте <a data-group>страницу сообщества</a>.</p></dialog>

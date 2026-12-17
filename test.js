@@ -50,3 +50,30 @@ test('Файлы, якоря и селекторы',()=>{
  for(const [,id] of js.matchAll(/\$\('([^']+)'\)/g))assert.ok((html+js).includes('id="'+id+'"'),id);
  for(const file of ['style.css','assets/fonts.css'])for(const [,u] of fs.readFileSync(file,'utf8').matchAll(/url\(["']?([^"')]+)/g))assert.ok(fs.existsSync(require('node:path').join(require('node:path').dirname(file),u)),u);
 });
+const {dayPlan,selectedQuestions}=require('./data');
+test('План дня включает дорогу в обе стороны и запас',()=>assert.deepEqual(dayPlan('12:00',45,120,15),['11:00','14:00','14:45']));
+test('Выезд накануне',()=>assert.equal(dayPlan('00:15',40,60,10)[0],'23:25 накануне'));
+test('Возвращение после полуночи',()=>assert.equal(dayPlan('22:40',30,60,0)[2],'00:10 на следующий день'));
+test('Ошибки ввода времени',()=>{
+ for(const args of [['',1,10,5],['10:00',-1,10,5],['10:00',30,0,10],['25:30',1,10,5]])assert.equal(dayPlan(...args),null);
+});
+test('Вопросы инструктора не переносятся в подарок',()=>{
+ const comment=selectedQuestions([0,2]);
+ assert.match(rideText(pair,{comment}),/экипировки/);
+ assert.doesNotMatch(giftText({comment}),/экипировки/);
+ assert.equal(selectedQuestions([]),'');
+});
+test('Открытки в двух форматах',()=>{
+ for(const f of ['quiet','trail','green'])for(const ext of ['jpg','webp'])assert.ok(require('node:fs').existsSync('assets/images/'+f+'.'+ext));
+});
+test('Вопрос из интерфейса попадает в диалог и не попадает в сертификат',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const js=fs.readFileSync('app.js','utf8');
+ const fields={unknown:{checked:true},date:{},period:{value:''},comment:{value:''},includeTopics:{checked:true},recipient:{},wish:{},consent:{},message:{},status:{}};
+ const ctx={$:id=>fields[id],state:pair,selectedQuestions,rideText,giftText,today,gifting:false,pickedTopics:new Set([2])};
+ vm.runInNewContext(js.slice(js.indexOf('function update()'),js.indexOf('function openDialog('))+'\nupdate()',ctx);
+ assert.match(fields.message.value,/экипировки/);
+ ctx.gifting=true;
+ vm.runInNewContext('update()',ctx);
+ assert.doesNotMatch(fields.message.value,/экипировки/);
+});

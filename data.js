@@ -58,3 +58,31 @@ function giftText({consent,name,wish}={}){
 }
 if(typeof module!=='undefined')module.exports={routes,match,initial,validDate,today,selectRoute,rideText,giftText};
 
+
+const packing=[
+ 'Подтвердить время и точку встречи',
+ 'Проверить дорогу туда и обратно',
+ 'Посмотреть прогноз на день поездки',
+ 'Согласовать одежду и обувь с инструктором',
+ 'Взять воду и одежду по погоде',
+ 'Зарядить телефон и сохранить адрес встречи'
+];
+const topics=[
+ ['Первый раз','Как проходит обучение перед первым выездом?'],
+ ['Одежда','Какую одежду и обувь выбрать?'],
+ ['Экипировка','Что из экипировки вы предоставляете?'],
+ ['Дорога','Как добраться до места встречи и уехать обратно?'],
+ ['Погода','Можно ли перенести выезд из-за погоды?'],
+ ['Фотографии','Можно ли сделать фотографии во время прогулки?']
+];
+function dayPlan(time,road,duration,extra){
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||![road,duration,extra].every(Number.isInteger)||road<0||duration<1||extra<0||road>720||duration>720||extra>240)return null;
+ const [h,m]=time.split(':').map(Number),start=h*60+m;
+ function display(t){
+  const day=Math.floor(t/1440),v=(t+1440)%1440;
+  return [Math.floor(v/60),v%60].map(n=>String(n).padStart(2,'0')).join(':')+(day<0?' накануне':day?' на следующий день':'');
+ }
+ return [display(start-road-extra),display(start+duration),display(start+duration+road)];
+}
+function selectedQuestions(ids){return topics.filter((_,i)=>ids.includes(i)).map(t=>t[1]).join(' ')}
+if(typeof module!=='undefined')Object.assign(module.exports,{dayPlan,selectedQuestions});
